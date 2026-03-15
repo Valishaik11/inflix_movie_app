@@ -3,14 +3,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/colors.dart';
 import 'package:movie_app/constants/constants.dart';
 import 'package:movie_app/models/movie.dart';
-// Import your BLoC files
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/bloc/favorites_bloc.dart';
 import 'package:movie_app/bloc/favorites_event.dart';
-import 'package:movie_app/bloc/favorites_state.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';      // <--- Fixes 'BlocBuilder'
-import 'package:movie_app/bloc/favorites_bloc.dart';   // <--- Fixes 'FavoritesBloc'
-import 'package:movie_app/bloc/favorites_state.dart';  // <--- Fixes 'FavoritesState'
-import 'package:movie_app/bloc/favorites_event.dart';  // <--- Fixes 'ToggleFavorite'
+import 'package:movie_app/bloc/favorites_state.dart';// <--- ONLY KEEP THIS ONE
 
 class DetailsScreen extends StatelessWidget {
   const DetailsScreen({

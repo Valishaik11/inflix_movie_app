@@ -10,7 +10,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Move to HomeScreen after 3 seconds
+
     Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,

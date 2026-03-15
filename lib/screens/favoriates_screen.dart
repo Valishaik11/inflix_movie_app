@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:movie_app/bloc/favorites_state.dart';
 import 'package:movie_app/bloc/favorites_event.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';      // <--- THIS LINE IS MISSING
-import 'package:movie_app/bloc/favorites_bloc.dart';// 2. THIS IS THE ONE MISSING
-import 'package:movie_app/constants/constants.dart'; // <--- ADD THIS LINE
-import 'package:movie_app/screens/details_screen.dart'; // <--- AND THIS ONE for the onTap navigation
+import 'package:movie_app/bloc/favorites_state.dart';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movie_app/bloc/favorites_bloc.dart';
+import 'package:movie_app/constants/constants.dart';
+import 'package:movie_app/screens/details_screen.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});

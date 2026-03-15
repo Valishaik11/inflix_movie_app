@@ -1,50 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/constants/constants.dart';
+import 'package:movie_app/models/movie.dart'; // Make sure this is imported
 import 'package:movie_app/screens/details_screen.dart';
-
 
 class PopularSlider extends StatelessWidget {
   const PopularSlider({
     super.key,
-    required this.snapshot,
+    required this.movies,
   });
-  final AsyncSnapshot snapshot;
+
+  final List<Movie> movies;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(height: 200, width: double.infinity,
+    return SizedBox(
+      height: 200,
+      width: double.infinity,
       child: ListView.builder(
-        scrollDirection:  Axis.horizontal,
+        scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
-        itemCount: snapshot.data!.length,
-        itemBuilder: (context,index){
+        itemCount: movies.length,
+        itemBuilder: (context, index) {
+          final movie = movies[index];
+
           return Padding(
             padding: const EdgeInsets.all(12.0),
-            child : GestureDetector(
+            child: GestureDetector(
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context)=>
-                    DetailsScreen(movie: snapshot.data[index],
-                    ),
-                ),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailsScreen(movie: movie),
+                  ),
                 );
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: SizedBox(
-
                   height: 200,
                   width: 160,
-                    child: Image.network(
-                        filterQuality: FilterQuality.high ,
-                        fit: BoxFit.cover,
-                        '${Constants.imagePath}${snapshot.data![index].posterPath}'
-                    ),
+                  child: Image.network(
+                    '${Constants.imagePath}${movie.posterPath}',
+                    filterQuality: FilterQuality.high,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),
           );
-
-
         },
       ),
     );
