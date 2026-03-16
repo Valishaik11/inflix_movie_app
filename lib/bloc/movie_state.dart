@@ -3,13 +3,13 @@ import '../models/movie.dart';
 abstract class MovieState {}
 
 
-class MovieInitial extends MovieState {} // starting
+class MovieInitial extends MovieState {}
 
 
-class MovieLoading extends MovieState {} // before the api calls
+class MovieLoading extends MovieState {}
 
 
-class MovieLoaded extends MovieState {   //after data is loaded
+class MovieLoaded extends MovieState {
   final List<Movie> trending;
   final List<Movie> topRated;
   final List<Movie> upcoming;
@@ -22,7 +22,7 @@ class MovieLoaded extends MovieState {   //after data is loaded
 }
 
 
-class MovieError extends MovieState {   //if we have any issues
+class MovieError extends MovieState {
   final String message;
   MovieError(this.message);
 }

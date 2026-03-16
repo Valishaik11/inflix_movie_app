@@ -1,4 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart'; // CRITICAL IMPORT
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/api/api.dart';
 import 'movie_events.dart';
 import 'movie_state.dart';

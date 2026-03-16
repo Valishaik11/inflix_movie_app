@@ -80,8 +80,8 @@ class TrendingSlider extends StatelessWidget {
                     // Play button
                     Positioned(
                       bottom: 15,
-                      left: 15,
-                      right: 15,
+                      left: 20,
+                      right: 20,
                       child: Container(
                         height: 40,
                         decoration: BoxDecoration(
