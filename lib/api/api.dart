@@ -1,7 +1,6 @@
 
 import 'package:movie_app/models/movie.dart';
 import 'package:movie_app/constants/constants.dart';
-import 'dart:io';
 import 'dart:async';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -11,7 +10,7 @@ class Api {
   static const _topRatedUrl = 'https://api.themoviedb.org/3/movie/top_rated?api_key=${Constants.apiKey}';
   static const _upComingUrl = 'https://api.themoviedb.org/3/movie/popular?api_key=${Constants.apiKey}';
 
-  // 1. Private Helper (This does the heavy lifting)
+
   Future<List<Movie>> _getMovies(String url) async {
     int retryCount = 0;
     const int maxRetries = 3;
@@ -41,7 +40,7 @@ class Api {
     return [];
   }
 
-  // 2. PUBLIC METHODS (These MUST be inside the Api class braces)
+
   Future<List<Movie>> getTrendingMovies() async {
     return await _getMovies(_trendingUrl);
   }

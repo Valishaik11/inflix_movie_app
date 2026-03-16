@@ -13,7 +13,6 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
 
   FavoritesBloc() : super(FavoritesInitial()) {
 
-    // 1. LOAD FAVORITES FROM STORAGE
     on<LoadFavorites>((event, emit) async {
       final prefs = await SharedPreferences.getInstance();
       final String? jsonString = prefs.getString(_prefKey);
@@ -23,7 +22,7 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
           final List<dynamic> decoded = json.decode(jsonString);
           final List<Movie> loadedMovies = decoded.map((item) => Movie.fromJson(item)).toList();
 
-          // Emit FavoritesUpdated instead of base FavoritesState
+
           emit(FavoritesUpdated(loadedMovies));
         } catch (e) {
           emit(FavoritesUpdated([]));
@@ -38,7 +37,7 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
       // Current list copy
       final List<Movie> updatedList = List.from(state.favorites);
 
-      // Toggle logic using title
+
       bool exists = updatedList.any((m) => m.title == event.movie.title);
 
       if (exists) {
@@ -47,12 +46,12 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
         updatedList.add(event.movie);
       }
 
-      // SharedPreferences Save logic
+
       final prefs = await SharedPreferences.getInstance();
       final String encodedData = json.encode(updatedList.map((m) => m.toJson()).toList());
       await prefs.setString(_prefKey, encodedData);
 
-      // Final state emit with Updated list
+
       emit(FavoritesUpdated(updatedList));
     });
   }

@@ -53,7 +53,7 @@ class TrendingSlider extends StatelessWidget {
                         filterQuality: FilterQuality.high,
                         fit: BoxFit.cover,
 
-                        // NEW: Shows a loading spinner so you know it's working
+
                         loadingBuilder: (context, child, loadingProgress) {
                           if (loadingProgress == null) return child;
                           return const Center(
@@ -61,7 +61,7 @@ class TrendingSlider extends StatelessWidget {
                           );
                         },
 
-                        // NEW: Better error handling
+
                         errorBuilder: (context, error, stackTrace) {
                           print("Image failed to load: ${Constants.imagePath}${movie.posterPath}");
                           return const Center(
